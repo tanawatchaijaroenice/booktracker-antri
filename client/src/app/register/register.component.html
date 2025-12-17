@@ -1,0 +1,41 @@
+<div class="register-wrapper">
+    <div class="register-card">
+        <div class="register-header">
+            <h2>Create Account</h2>
+            <p>Join us to start tracking your books</p>
+        </div>
+
+        <form (ngSubmit)="onSubmit()" class="register-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" [(ngModel)]="userData.username" name="username"
+                    placeholder="Choose a username" required minlength="3">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" [(ngModel)]="userData.email" name="email" placeholder="Enter your email"
+                    required email>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" [(ngModel)]="userData.password" name="password"
+                    placeholder="Create a password" required minlength="6">
+            </div>
+
+            <button type="submit" class="submit-btn"
+                [disabled]="!userData.username || !userData.email || !userData.password || isLoading">
+                {{ isLoading ? 'Creating account...' : 'Sign Up' }}
+            </button>
+        </form>
+
+        <div *ngIf="errorMessage" class="error-message">
+            {{ errorMessage }}
+        </div>
+
+        <div class="login-link">
+            Already have an account? <a routerLink="/login">Sign In</a>
+        </div>
+    </div>
+</div>

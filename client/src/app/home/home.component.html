@@ -1,0 +1,54 @@
+<div class="home-container">
+    <header class="app-header">
+        <h1>📚 My Book Tracker</h1>
+        <button (click)="logout()" class="logout-btn">Logout</button>
+    </header>
+
+    <main class="main-content">
+        <section class="add-book-section">
+            <div class="card add-book-card">
+                <h3>Add New Book</h3>
+                <form (ngSubmit)="addBook()" class="add-book-form">
+                    <div class="form-group">
+                        <input type="text" [(ngModel)]="newBook.title" name="title" placeholder="Book Title" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" [(ngModel)]="newBook.author" name="author" placeholder="Author" required>
+                    </div>
+                    <div class="form-group">
+                        <select [(ngModel)]="newBook.status" name="status">
+                            <option value="To Read">To Read</option>
+                            <option value="Reading">Reading</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                    <button type="submit" [disabled]="!newBook.title || !newBook.author" class="add-btn">Add
+                        Book</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="book-list-section">
+            <h3>Your Library</h3>
+            <div *ngIf="isLoading" class="loading">Loading books...</div>
+
+            <div *ngIf="!isLoading && books.length === 0" class="empty-state">
+                <p>No books tracked yet. Start adding some!</p>
+            </div>
+
+            <div class="book-grid">
+                <div *ngFor="let book of books" class="book-card"
+                    [ngClass]="book.status.toLowerCase().replace(' ', '-')">
+                    <button class="delete-btn" (click)="deleteBook(book.id)" title="Delete Book">&times;</button>
+                    <div class="book-info">
+                        <h4>{{ book.title }}</h4>
+                        <p class="author">by {{ book.author }}</p>
+                    </div>
+                    <div class="book-status">
+                        <span class="status-badge">{{ book.status }}</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
